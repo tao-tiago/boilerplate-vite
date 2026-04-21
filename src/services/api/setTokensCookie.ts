@@ -1,6 +1,6 @@
 import { setCookie } from "nookies"
 
-interface ITokensCookie {
+type ITokensCookie = {
   token: string
   refreshToken: string
 }

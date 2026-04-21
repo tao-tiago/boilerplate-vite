@@ -1,5 +1,6 @@
 import axios from "axios"
 import { parseCookies } from "nookies"
+
 import { getHost } from "../../shared/utils"
 
 const cookies = parseCookies()

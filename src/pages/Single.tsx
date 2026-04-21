@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom"
+
 import Action from "../components/Action"
 
 const Home = () => (

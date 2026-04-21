@@ -1,16 +1,23 @@
 import { useQuery } from "react-query"
 
-// Api
-import { api } from "../services/api"
-
 // Types
-import { IHomePage, IData } from "../models/home.model"
-
+import { IData, IHomePage } from "../models/home.model"
 // Keys
 import { queryKeys } from "../services/queryClient"
 
 const getHome = async (): Promise<IData[]> => {
-  const { data } = await api.get("/api/home")
+  const { data } = await new Promise<{ data: IData[] }>((resolve) => {
+    setTimeout(() => {
+      resolve({
+        data: [
+          { id: "1", name: "Item 1" },
+          { id: "2", name: "Item 2" },
+          { id: "3", name: "Item 3" }
+        ]
+      })
+    }, 2000)
+  })
+
   return data
 }
 

@@ -1,7 +1,7 @@
-import { queryClient, generateQueryClient } from "./queryClient"
+import { generateQueryClient, queryClient } from "./queryClient"
 
 const queryKeys = {
   home: "home"
 }
 
-export { queryKeys, queryClient, generateQueryClient }
+export { generateQueryClient, queryClient, queryKeys }

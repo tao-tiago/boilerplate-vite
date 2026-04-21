@@ -3,7 +3,6 @@ import { Link } from "react-router-dom"
 // Components Internal
 import Action from "../../components/Action"
 import { Loading } from "../../components/Loading"
-
 // Hooks
 import { useHome } from "../../hooks/useHomePage"
 

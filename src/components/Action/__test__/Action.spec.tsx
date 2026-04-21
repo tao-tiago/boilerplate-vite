@@ -1,4 +1,5 @@
-import { render, fireEvent } from "@testing-library/react"
+import { fireEvent, render } from "@testing-library/react"
+
 import Action from "../Action"
 
 describe("<Action />", () => {
@@ -10,6 +11,6 @@ describe("<Action />", () => {
     const buttonClick = getByTestId("button")
     fireEvent.click(buttonClick)
 
-    expect(onClick).toBeCalled()
+    expect(onClick).toHaveBeenCalled()
   })
 })

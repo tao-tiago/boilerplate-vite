@@ -1,4 +1,4 @@
-export interface IAction {
+export type IAction = {
   onClick?: () => void
   children: string
 }

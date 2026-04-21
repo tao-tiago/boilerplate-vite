@@ -1,2 +1,2 @@
-export { Loading } from "./Loading"
 export { Fetching } from "./Fetching"
+export { Loading } from "./Loading"

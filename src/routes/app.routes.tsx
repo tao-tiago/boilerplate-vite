@@ -1,5 +1,6 @@
 import { Route, Routes } from "react-router-dom"
-import Home from "../pages/HomePage"
+
+import Home from "../pages/Home"
 import Single from "../pages/Single"
 
 const AppRoutes = () => (
