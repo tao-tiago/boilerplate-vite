@@ -119,8 +119,7 @@ const config = [
       ],
       "react-hooks/rules-of-hooks": "error",
       "react-hooks/exhaustive-deps": "warn",
-      "react/prop-types": "off",
-      "react/react-in-jsx-scope": "off"
+      "react/prop-types": "off"
     },
   }
 ];
