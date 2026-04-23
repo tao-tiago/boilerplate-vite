@@ -1,17 +1,35 @@
-import js from "@eslint/js"
+import eslint from "@eslint/js"
 import eslintConfigPrettier from "eslint-config-prettier/flat"
 import prettierPlugin from "eslint-plugin-prettier"
 import simpleImportSort from "eslint-plugin-simple-import-sort"
 import tsEslint from "typescript-eslint"
+import globals from "globals"
 import pluginReactHooks from "eslint-plugin-react-hooks"
 import pluginReact from "eslint-plugin-react"
-import globals from "globals"
 
-const config = [
-  js.configs.recommended,
+const lintConfig = [
+  eslint.configs.recommended,
+  eslintConfigPrettier,
   ...tsEslint.configs.recommended,
   {
-    files: ["**/*.js", "**/*.ts", "**/*.tsx"],
+    languageOptions: {
+      ...pluginReact.configs.flat.recommended.languageOptions,
+      globals: {
+        ...globals.browser,
+        ...globals.node,
+        ...globals.jest,
+      },
+      parserOptions: {
+        projectService: true,
+        tsconfigRootDir: import.meta.dirname,
+      },
+      ecmaVersion: 5,
+      sourceType: "module"
+    },
+    ...pluginReact.configs.flat.recommended
+  },
+  {
+    files: ["**/*.ts", "**/*.tsx"],
     languageOptions: {
       ecmaVersion: "latest",
       sourceType: "module"
@@ -30,18 +48,20 @@ const config = [
           groups: [
             // Side effect imports
             ["^\\u0000"],
-            // `react` first, `next` second, then packages starting with a character
-            ["^react", "^next", "^@[a-z]", "^[a-z]"],
+
+            // Packages starting with a character
+            ["^@[a-z]", "^[a-z]"],
+
             // RTL packages
             ["^@testing-library"],
             ["^@/[a-z]"],
             ["^@/\\.\\./[a-z]"],
+
             // Imports starting with `../`
             ["^\\.\\.(?!/?$)", "^\\.\\./?$"],
+
             // Imports starting with `./`
             ["^\\./(?=.*/)(?!/?$)", "^\\.(?!/?$)", "^\\./?$"],
-            // Style imports
-            ["^.+\\.s?css$"]
           ]
         }
       ],
@@ -77,21 +97,9 @@ const config = [
       "@typescript-eslint/ban-ts-comment": "warn"
     }
   },
-  eslintConfigPrettier,
   {
-    ...pluginReact.configs.flat.recommended,
-    languageOptions: {
-      ...pluginReact.configs.flat.recommended.languageOptions,
-      globals: {
-        ...globals.browser,
-        ...globals.node,
-        ...globals.jest,
-      }
-    }
-  },
-  {
-    plugins: { "react-hooks": pluginReactHooks },
     settings: { react: { version: "detect" } },
+    plugins: { "react-hooks": pluginReactHooks },
     rules: {
       ...pluginReactHooks.configs.recommended.rules,
       "react/react-in-jsx-scope": "off",
@@ -124,4 +132,4 @@ const config = [
   }
 ];
 
-export default config
+export default lintConfig

@@ -1,6 +1,8 @@
-const jestConfig = {
-  setupFiles: ["<rootDir>/test/setupFiles.ts"],
-  setupFilesAfterEnv: ["<rootDir>/test/setupFilesAfterEnv.ts"],
+import { JestConfigWithTsJest, pathsToModuleNameMapper } from "ts-jest"
+
+import { compilerOptions } from "./tsconfig.json"
+
+const jestConfig: JestConfigWithTsJest = {
   testMatch: ["**/__test__/**/?(*.)(spec).ts(x)"],
   testEnvironment: "jsdom",
   transform: {
@@ -15,8 +17,15 @@ const jestConfig = {
       }
     ]
   },
+  moduleNameMapper: pathsToModuleNameMapper(compilerOptions.paths, {
+    prefix: "<rootDir>/"
+  }),
+  globalSetup: "<rootDir>/test/globalSetup.ts",
+  setupFiles: ["<rootDir>/test/setupFiles.ts"],
+  setupFilesAfterEnv: ["<rootDir>/test/setupFilesAfterEnv.ts"],
   coverageReporters: ["lcov", "html"],
   coverageDirectory: "./coverage",
+  clearMocks: true,
   reporters: [
     "default",
     [
@@ -32,8 +41,6 @@ const jestConfig = {
       }
     ]
   ],
-
-  clearMocks: true,
   coverageThreshold: {
     global: {
       // statements: 80,
@@ -45,22 +52,12 @@ const jestConfig = {
   collectCoverage: false,
   collectCoverageFrom: ["src/components/**/*.ts(x)", "src/utils/**/*.ts(x)"],
   coveragePathIgnorePatterns: [
-    "node_modules",
-    "vendor",
+    "__test__",
     "routes",
-    "__tests__",
     "index",
-    "styles",
+    "styled",
     ".d.ts"
   ],
-  testPathIgnorePatterns: [
-    "/node_modules/",
-    "/pages/",
-    "/routes/",
-    "App",
-    "main"
-  ],
-
   globals: {
     window: {},
     document: {},

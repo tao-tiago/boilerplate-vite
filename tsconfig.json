@@ -33,7 +33,7 @@
       "DOM",
       "DOM.Iterable",
       "ESNext"
-    ],
+    ]
   },
   "include": [
     "**/*.ts",
@@ -41,7 +41,6 @@
   ],
   "exclude": [
     "node_modules",
-    "dist",
-    "**/*spec.ts"
+    "dist"
   ]
 }
