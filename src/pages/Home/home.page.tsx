@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom"
 
-import { CenterView } from "@/layouts/center/Center.view"
+import { CenterView } from "@/layouts/center/center.view"
 
 import Action from "../../components/Action"
 import { useHome } from "../../hooks/useHomePage"

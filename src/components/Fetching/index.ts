@@ -1,1 +1,1 @@
-export { default } from "./Fetching"
+export { default } from "./fetching.component"

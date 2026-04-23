@@ -1,6 +1,6 @@
 import { fireEvent, render } from "@testing-library/react"
 
-import Action from "../Action"
+import Action from "../action.component"
 
 describe("<Action />", () => {
   const onClick = jest.fn()

@@ -1,4 +1,4 @@
-export type IAction = {
+export type ActionProps = {
   onClick?: () => void
   children: string
 }
