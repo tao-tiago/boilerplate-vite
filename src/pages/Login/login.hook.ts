@@ -6,14 +6,15 @@ import { GlobalProps } from "@/hooks/useInit/useInit.model"
 
 import { HandleLoginProps, HandleLoginSchema } from "./login.schema"
 
-export const useLogin = ({ router, useGlobalContext }: GlobalProps) => {
+export const useLogin = ({ useGlobalContext, navigate }: GlobalProps) => {
   useEffect(() => {
     document.title = "Login Page"
   }, [])
 
-  const handleLogin = ({ username, password }: HandleLoginProps) => {
+  const handleLogin = ({ email, password }: HandleLoginProps) => {
     // eslint-disable-next-line no-console
-    console.log({ username, password })
+    console.log({ email, password })
+    navigate("/home")
   }
 
   const formValidateLogin = useForm<HandleLoginProps>({
@@ -22,8 +23,8 @@ export const useLogin = ({ router, useGlobalContext }: GlobalProps) => {
 
   return {
     vm: {
-      router,
       useGlobalContext,
+      navigate,
       handleLogin,
       formValidateLogin
     }

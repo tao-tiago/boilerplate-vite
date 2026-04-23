@@ -1,7 +1,5 @@
 const pixelToRem = (pxValue: number): string => {
-  const htmlFontSize = parseFloat(
-    getComputedStyle(document.documentElement).fontSize
-  )
+  const htmlFontSize = parseFloat(getComputedStyle(document.documentElement).fontSize)
 
   const remValue = pxValue / htmlFontSize
 

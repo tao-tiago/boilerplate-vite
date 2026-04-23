@@ -5,7 +5,5 @@ type RouterProps = {
   redirectPath?: string
 }
 
-export const ProtectedRoute = ({
-  isAuth,
-  redirectPath = "/login"
-}: RouterProps) => (!isAuth ? <Navigate to={redirectPath} /> : <Outlet />)
+export const ProtectedRoute = ({ isAuth, redirectPath = "/login" }: RouterProps) =>
+  !isAuth ? <Navigate to={redirectPath} /> : <Outlet />

@@ -6,8 +6,7 @@ const Fetching = () => {
   const isFetching = !!useIsFetching()
   const isMutating = !!useIsMutating()
   const theme = useTheme()
-  const colorTheme =
-    "yellow.400" in theme.colors ? theme.colors["yellow.400"] : "#ECC94B"
+  const colorTheme = "yellow.400" in theme.colors ? theme.colors["yellow.400"] : "#ECC94B"
 
   return (
     <NProgress isAnimating={isFetching || isMutating}>

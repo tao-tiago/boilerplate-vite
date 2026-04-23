@@ -1,5 +1,3 @@
-import "./global/styles.css"
-
 import { ChakraProvider } from "@chakra-ui/react"
 import { QueryClientProvider } from "react-query"
 import { ReactQueryDevtools } from "react-query/devtools"
