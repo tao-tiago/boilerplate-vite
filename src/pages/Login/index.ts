@@ -1,1 +1,1 @@
-export { default } from "./login.page"
+export { LoginView } from "./login.view"

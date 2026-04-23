@@ -1,9 +1,9 @@
-export type IData = {
+export type DataProps = {
   id: string
   name: string
 }
 
-export type IHomePage = {
+export type HomePageProps = {
   data: IData[]
   isLoading: boolean
   refetch: () => void

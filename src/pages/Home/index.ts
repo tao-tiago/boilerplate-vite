@@ -1,1 +1,1 @@
-export { default } from "./home.page"
+export { HomeView } from "./home.view"

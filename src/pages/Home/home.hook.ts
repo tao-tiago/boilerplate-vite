@@ -1,12 +1,12 @@
 import { useQuery } from "react-query"
 
-// Types
-import { IData, IHomePage } from "../models/home.model"
 // Keys
-import { queryKeys } from "../services/queryClient"
+import { queryKeys } from "@/libs/queryClient"
 
-const getHome = async (): Promise<IData[]> => {
-  const { data } = await new Promise<{ data: IData[] }>((resolve) => {
+import { DataProps, HomePageProps } from "./home.model"
+
+const getHome = async (): Promise<DataProps[]> => {
+  const { data } = await new Promise<{ data: DataProps[] }>((resolve) => {
     setTimeout(() => {
       resolve({
         data: [
@@ -21,7 +21,7 @@ const getHome = async (): Promise<IData[]> => {
   return data
 }
 
-export function useHome(): IHomePage {
+export function useHome(): HomePageProps {
   const { data, isLoading, refetch } = useQuery(queryKeys.home, getHome, {
     staleTime: 10000, // 10 seconds
     refetchOnMount: true,

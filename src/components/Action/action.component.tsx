@@ -1,4 +1,4 @@
-import { ActionProps } from "./action"
+import { ActionProps } from "./action.model"
 
 const Action = ({ onClick, children }: ActionProps) => (
   <button data-testid="button" onClick={onClick}>

@@ -5,7 +5,7 @@ import { QueryClientProvider } from "react-query"
 import { ReactQueryDevtools } from "react-query/devtools"
 
 import Fetching from "./components/Fetching"
-import { queryClient } from "./services/queryClient"
+import { queryClient } from "./libs/queryClient"
 import { Routes } from "./routes"
 import { theme } from "./theme"
 

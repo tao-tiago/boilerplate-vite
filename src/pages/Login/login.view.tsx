@@ -1,47 +1,26 @@
-import { Button, Input, useTheme } from "@chakra-ui/react"
-import { zodResolver } from "@hookform/resolvers/zod"
-import { useEffect } from "react"
-import { useForm } from "react-hook-form"
+import { Button, Input } from "@chakra-ui/react"
 
+import { useInit } from "@/hooks/useInit/useInit.hook"
 import { CenterView } from "@/layouts/center/center.view"
 
-import {
-  handleSubmitRegisterSchema,
-  IhandleSubmitRegister
-} from "./login.schema"
+import { useLogin } from "./login.hook"
 import { FieldWrap, Form, Logo } from "./login.styled"
 
-const Login = () => {
-  const theme = useTheme()
+export const LoginView = () => {
+  const { vm } = useLogin(useInit())
 
   const {
     register,
     handleSubmit,
     formState: { errors }
-  } = useForm<IhandleSubmitRegister>({
-    resolver: zodResolver(handleSubmitRegisterSchema)
-  })
-
-  const handleSubmitRegister = ({
-    username,
-    password
-  }: IhandleSubmitRegister) => {
-    // eslint-disable-next-line no-console
-    console.log({ username, password })
-  }
-
-  useEffect(() => {
-    document.title = "Login Page"
-  }, [theme])
+  } = vm.formValidateLogin
 
   return (
     <CenterView>
       <FieldWrap>
-        <Logo backgroundImage={theme.images.logoLogin}>
-          {theme.content.project}
-        </Logo>
+        <Logo>Name</Logo>
 
-        <Form onSubmit={handleSubmit(handleSubmitRegister)}>
+        <Form onSubmit={handleSubmit(vm.handleLogin)}>
           <h3 className="title">Login</h3>
 
           <div className="fieldsWrap">
@@ -78,5 +57,3 @@ const Login = () => {
     </CenterView>
   )
 }
-
-export default Login

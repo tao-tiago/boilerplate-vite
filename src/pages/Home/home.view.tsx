@@ -1,11 +1,11 @@
 import { Link } from "react-router-dom"
 
+import Action from "@/components/Action"
 import { CenterView } from "@/layouts/center/center.view"
 
-import Action from "../../components/Action"
-import { useHome } from "../../hooks/useHomePage"
+import { useHome } from "./home.hook"
 
-const Home = () => {
+export const HomeView = () => {
   const { isLoading, refetch } = useHome()
 
   return (
@@ -24,5 +24,3 @@ const Home = () => {
     </>
   )
 }
-
-export default Home
